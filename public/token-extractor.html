@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Token Extractor</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; }
+        .token { background: #f5f5f5; padding: 10px; border-radius: 5px; word-break: break-all; }
+        button { padding: 10px 20px; margin: 10px 0; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <h1>JWT Token Extractor</h1>
+    <p>This page helps extract your JWT token for API testing.</p>
+    
+    <button onclick="extractToken()">Extract Token</button>
+    <button onclick="clearToken()">Clear Token</button>
+    
+    <div id="result"></div>
+    
+    <script>
+        function extractToken() {
+            const token = localStorage.getItem('token');
+            const user = localStorage.getItem('user');
+            
+            const resultDiv = document.getElementById('result');
+            
+            if (token) {
+                resultDiv.innerHTML = `
+                    <h3>JWT Token:</h3>
+                    <div class="token">${token}</div>
+                    <h3>User Data:</h3>
+                    <div class="token">${user || 'No user data'}</div>
+                    <p><strong>Copy the JWT token above for API testing</strong></p>
+                `;
+            } else {
+                resultDiv.innerHTML = '<p style="color: red;">No token found. Please login first.</p>';
+            }
+        }
+        
+        function clearToken() {
+            localStorage.removeItem('token');
+            localStorage.removeItem('user');
+            document.getElementById('result').innerHTML = '<p style="color: green;">Token cleared.</p>';
+        }
+        
+        // Auto-extract on page load
+        window.onload = extractToken;
+    </script>
+</body>
+</html>
